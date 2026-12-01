@@ -91,7 +91,7 @@ APPS = {
 • الدفع عند الاستلام.
 • الدخول بحساب جوجل ورقم هاتف عراقي للتواصل بشأن الطلب.""",
   full_en="""Rafdates is an online store for authentic Iraqi dates and date products: Barhi, Khastawi, Zahdi and more, date syrup, klecha and gift boxes. Mobile-first with large clear icons, a shopping cart and order tracking, delivery to every Iraqi governorate and cash on delivery. Sign in with Google and an Iraqi phone number for order contact.""",
-  data=["name","email","userid","phone","address","purchase"], account=True, deletion_in_app=False,
+  data=["name","email","userid","phone","address","purchase"], account=True, deletion_in_app=True,
   reviewer="سجّل الدخول بأي حساب جوجل، واكتب رقمًا يبدأ بـ 07 (مثل 07700000000) لتصفح المتجر.",
  ),
  "ustadh": dict(
