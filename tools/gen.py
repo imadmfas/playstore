@@ -20,6 +20,8 @@ for f in [out / 'app/build.gradle', out / 'app/src/main/AndroidManifest.xml']:
     f.write_text(s, encoding='utf8')
 
 res = out / 'app/src/main/res'
+for sub in ('values', 'drawable', 'xml'):
+    (res / sub).mkdir(parents=True, exist_ok=True)
 statements = json.dumps([{"relation": ["delegate_permission/common.handle_all_urls"],
                           "target": {"namespace": "web", "site": f"https://{host}"}}])
 (res / 'values/strings.xml').write_text(f'''<?xml version="1.0" encoding="utf-8"?>
