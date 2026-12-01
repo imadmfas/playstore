@@ -47,7 +47,7 @@ Ajdad is an Iraqi community for preserving the stories, biographies and lineages
 ## الصور
 - icon-512.png — الأيقونة 512×512
 - feature-graphic.png — الصورة الترويجية 1024×500
-- screenshots/ — 2 لقطات هاتف 1080×1920
+- screenshots/ — 4 لقطات هاتف 1080×1920
 
 ## نموذج «أمان البيانات» (Data safety)
 - يجمع التطبيق بيانات؟ نعم
