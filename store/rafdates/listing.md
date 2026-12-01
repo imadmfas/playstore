@@ -42,7 +42,7 @@ Rafdates is an online store for authentic Iraqi dates and date products: Barhi, 
 ## الصور
 - icon-512.png — الأيقونة 512×512
 - feature-graphic.png — الصورة الترويجية 1024×500
-- screenshots/ — 1 لقطات هاتف 1080×1920
+- screenshots/ — 5 لقطات هاتف 1080×1920
 
 ## نموذج «أمان البيانات» (Data safety)
 - يجمع التطبيق بيانات؟ نعم
