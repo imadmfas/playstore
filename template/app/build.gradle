@@ -1,0 +1,34 @@
+apply plugin: 'com.android.application'
+
+def props = new Properties()
+def pf = rootProject.file('keystore.properties')
+if (pf.exists()) { pf.withInputStream { props.load(it) } }
+
+android {
+    namespace = "__PACKAGE__"
+    compileSdk = 36
+    defaultConfig {
+        applicationId "__PACKAGE__"
+        minSdkVersion 24
+        targetSdkVersion 36
+        versionCode Integer.parseInt(System.getenv("VERSION_CODE") ?: "1")
+        versionName(System.getenv("VERSION_NAME") ?: "1.0")
+    }
+    signingConfigs {
+        upload {
+            storeFile file(props['storeFile'] ?: 'upload.jks')
+            storePassword props['storePassword']
+            keyAlias props['keyAlias']
+            keyPassword props['keyPassword']
+        }
+    }
+    buildTypes {
+        release { signingConfig signingConfigs.upload; minifyEnabled false }
+        debug { signingConfig signingConfigs.upload }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+
+dependencies {
+    implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.8.0'
+}

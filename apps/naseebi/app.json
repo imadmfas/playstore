@@ -1,0 +1,8 @@
+{
+ "package": "com.naseebi.app",
+ "host": "naseebi.murshiduk.com",
+ "startPath": "/",
+ "themeColor": "#1e2a4a",
+ "bgColor": "#1e2a4a",
+ "shortName": "نصيبي"
+}

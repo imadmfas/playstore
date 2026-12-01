@@ -1,0 +1,72 @@
+name: بناء ملفات AAB للمتجر
+
+on:
+  push:
+    branches: [main]
+    paths: ['apps/**', 'template/**', 'tools/gen.py', '.github/workflows/build.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs:
+      apps: ${{ steps.l.outputs.apps }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: l
+        run: echo "apps=$(ls apps | python3 -c 'import sys,json;print(json.dumps(sys.stdin.read().split()))')" >> $GITHUB_OUTPUT
+
+  build:
+    needs: list
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        app: ${{ fromJson(needs.list.outputs.apps) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '21' }
+      - run: pip install pillow
+      - name: توليد المشروع
+        run: python3 tools/gen.py ${{ matrix.app }}
+      - name: مفتاح الرفع
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+        working-directory: build/${{ matrix.app }}
+        run: |
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in upload.jks.enc -out app/upload.jks -pass env:KEYSTORE_PASSWORD
+          printf "storeFile=upload.jks\nstorePassword=%s\nkeyAlias=upload\nkeyPassword=%s\n" "$KEYSTORE_PASSWORD" "$KEYSTORE_PASSWORD" > keystore.properties
+      - name: البناء
+        working-directory: build/${{ matrix.app }}
+        env:
+          VERSION_CODE: ${{ github.run_number }}
+          VERSION_NAME: 1.0.${{ github.run_number }}
+        run: |
+          chmod +x gradlew
+          ./gradlew bundleRelease assembleRelease --no-daemon
+          mkdir -p ../../dist
+          cp app/build/outputs/bundle/release/app-release.aab ../../dist/${{ matrix.app }}-1.0.${{ github.run_number }}.aab
+          cp app/build/outputs/apk/release/app-release.apk ../../dist/${{ matrix.app }}-1.0.${{ github.run_number }}.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.app }}
+          path: dist/*
+
+  release:
+    needs: build
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: dist, merge-multiple: true }
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: ملفات المتجر — الإصدار 1.0.${{ github.run_number }}
+          body: ملفات AAB للرفع إلى Google Play، وملفات APK للتجربة المباشرة.
+          files: dist/*
+          make_latest: true
